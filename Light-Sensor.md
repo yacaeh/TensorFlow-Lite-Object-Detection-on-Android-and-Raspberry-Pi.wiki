@@ -18,6 +18,7 @@ ONETIME_L_RES_MODE = 0X23
 # create i2c channel library
 i2c=smbus.SMBus(I2C_CH)
 # read 2BYTE as CONT_HRES_MODE
+time.sleep(1)
 
 while 1:
     luxBytes = i2c.read_i2c_block_data(BH1750_DEV_ADDR, CONT_H_RES_MODE, 2)
