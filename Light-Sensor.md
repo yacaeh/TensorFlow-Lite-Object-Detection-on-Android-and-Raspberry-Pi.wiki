@@ -21,10 +21,14 @@ i2c=smbus.SMBus(I2C_CH)
 time.sleep(1)
 
 while 1:
-    luxBytes = i2c.read_i2c_block_data(BH1750_DEV_ADDR, CONT_H_RES_MODE, 2)
-# type conversion BYTE to INT
-    lux=int.from_bytes(luxBytes, byteorder='big')
+    try:
+        luxBytes = i2c.read_i2c_block_data(BH1750_DEV_ADDR, CONT_H_RES_MODE, 2)
+    # type conversion BYTE to INT
+        lux=int.from_bytes(luxBytes, byteorder='big')
 
-    print('{0} lux'.format(lux))
-    time.sleep(1)
+        print('{0} lux'.format(lux))
+        time.sleep(1)
+    except IOError:
+         print("IOERROR!")
+         pass
 ```
